@@ -17,6 +17,7 @@ clash. The **USB index** setting fixes this: it chooses which addresses the came
 |---|---|---|
 | 0 (the default) | 172.29.0.1 | 172.29.0.something |
 | 1 | 172.29.1.1 | 172.29.1.something |
+| 2, 3, ... (untested) | 172.29.2.1, ... | 172.29.2.something, ... |
 
 (The Limelight documentation shows this numbering in its
 [Limelight 3A quick-start](https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3a),
@@ -30,7 +31,9 @@ For each camera, one at a time:
    Limelight Hardware Manager.
 3. On the **Settings** tab, find **USB Index (FIRST Tech Challenge, ROS)** at the top. Type 0
    for the first camera and 1 for the second, then press **Set USB Index**. Every camera
-   on the robot must have a **different** USB index.
+   on the robot must have a **different** USB index. (We've only tested two cameras. A third
+   would use USB index 2, and so on: see
+   [More than two cameras](../README.md#more-than-two-cameras).)
 4. Check the line underneath, **Control Hub/Linux/Mac/Chromebook USB Ethernet IP Address**. It
    should now show 172.29.1.1 for USB index 1.
 5. While you are there, set up the camera's pipelines as you normally would.

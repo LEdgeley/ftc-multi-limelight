@@ -39,11 +39,19 @@ involved and what to show your inspector.
 | | |
 |---|---|
 | Robot controller | A **REV Control Hub** |
-| Cameras | Two **Limelight 3A**, each with a different USB index |
+| Cameras | Two **Limelight 3A**, each with a different USB index (see [More than two cameras](#more-than-two-cameras)) |
 | Wiring | A **powered USB 2.0 hub** and a power source for it (see [wiring.md](docs/wiring.md)) |
 | Software | The FTC SDK, using Android Studio |
 | Tested with | FTC SDK 12.0 and Control Hub OS 1.1.6 |
 | Other libraries | None |
+
+## More than two cameras
+
+We have only tested this with two cameras. The code doesn't limit how many it handles: it
+switches on every Limelight interface that Android leaves off, and gives each one its own
+routing rule. So there's no reason we know of why three or more shouldn't work, as long as each
+camera has its own USB index (2, 3, ...) and your hub can power them all. If your team tries it,
+please tell us how it goes by opening an issue.
 
 ## Getting started
 

@@ -37,6 +37,10 @@ Project view and choose **Refactor**.
 Controller app starts, using the FTC SDK's `@OnCreateEventLoop` annotation. It then checks the
 cameras every 3 seconds for as long as the app runs, whether or not an OpMode is running.
 
+> **Using OnBot Java instead of Android Studio?** We have only tested this with Android Studio.
+> The files only use the standard FTC SDK and Java, so there's no reason we know of why they
+> shouldn't work in OnBot Java too. Add the four files there, keeping the `multilimelight`
+> package, and build. If you try it, please tell us how it goes by opening an issue.
 
 ## 2. Run the example
 
