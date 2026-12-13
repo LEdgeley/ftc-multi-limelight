@@ -38,14 +38,16 @@ involved and what to show your inspector.
 |---|---|
 | Robot controller | A **REV Control Hub**. (It will **not** work with an Android phone as the robot controller.) |
 | Cameras | Two or more **Limelight 3A**, each with a different USB index |
+| Wiring | A **powered USB 2.0 hub** and a power source for it (see [wiring.md](docs/wiring.md)) |
 | Software | FTC SDK 10.1 or newer, using Android Studio |
 | Tested with | FTC SDK 12.0 and Control Hub OS 1.1.6 |
 | Other libraries | None |
 
 ## Getting started
 
-1. **[Set up the hardware and cameras](docs/setup.md)**: wiring, giving each Limelight its own
-   USB index, and adding the cameras to your robot configuration.
+1. **[Set up the hardware and cameras](docs/setup.md)**: giving each Limelight its own USB
+   index, wiring, and adding the cameras to your robot configuration. Read
+   **[wiring and power](docs/wiring.md)** first: two cameras need a powered USB hub.
 2. **[Add the code to your project](docs/integration.md)**: copy the files, run the example
    OpMode, then use the cameras in your own code.
 3. If something doesn't work, see **[troubleshooting](docs/troubleshooting.md)**.

@@ -62,16 +62,27 @@ The robot configuration Scan only finds cameras that are switched on and have an
 
 ## A camera keeps disconnecting
 
-Each Limelight 3A can use up to 4 W from its USB port. If a camera drops out when motors start
-hard or when the battery is low, it may be a power problem:
+Look in the log for `eth1 disappeared`. That means the camera lost power or its USB
+connection, rather than a software problem. Then check the wiring (see [wiring.md](wiring.md)):
 
-- Charge the battery, and try again.
-- Look in the log for `eth1 disappeared`: that means the camera lost power or its connection,
-  rather than a software problem.
-- Check that the USB cables are fully pushed in and held in place.
+- **Is the hub's own power still on?** If its battery bank is flat or its power lead is loose,
+  the hub quietly falls back to the Control Hub's 500 mA USB port, which can't power two
+  cameras. Charge the bank and secure the lead.
+- **Are the cameras plugged straight into the Control Hub?** Each can use about 0.8 A, which is
+  more than a Control Hub port is rated for. Use a powered hub.
+- **Does plugging in one camera reboot the other?** Some hubs share power between neighbouring
+  ports. Try other ports, or another hub.
+- **Are the USB cables short, good quality, fully pushed in and held in place?**
 
 The code reconnects a camera automatically within a few seconds of it coming back. The camera
-itself takes about 15 seconds to restart.
+itself takes about 20 seconds to restart.
+
+## Nothing on USB works until the Control Hub reboots
+
+If every USB device (cameras and hub) stops working and only a Control Hub reboot brings them
+back, you are probably using a **USB 3** hub on the USB 3.0 port. When its fast link drops, the
+Control Hub resets its whole USB controller. Use a USB 2.0-only hub (or a USB 2.0-only cable).
+See [wiring.md](wiring.md#choosing-a-hub).
 
 ## Errors
 

@@ -48,6 +48,20 @@ Links go to the
 | **R707** | Only certain devices may be connected to the robot's control system using USB: vision devices allowed by R708, a USB hub or switch, and a REV Expansion Hub. | The Limelights connect by USB. If you need a USB hub to plug in more cameras, R707 allows one. |
 | **R708** | Only vision devices natively supported by the Robot Controller app may be used, including vision coprocessors allowed by R702. | The Limelight 3A is supported natively by the FTC SDK (the `Limelight3A` class). The Q&A answer confirms there is no limit on how many. |
 
+## Power and the USB hub
+
+Two cameras need more current than a Control Hub USB port supplies, so you'll need a powered USB
+hub (see [wiring.md](wiring.md)). Our reading of the 2026-2027 manual:
+
+- **R707** allows a USB hub to be connected to the control system.
+- **R611** allows a powered USB hub to be powered from a COTS USB battery pack or from the
+  Control Hub's 5V auxiliary port. A hub that needs some other voltage (many industrial hubs
+  need 7 to 24 V) can't be powered legally.
+- **R602** sets the conditions for that battery pack: under 100 Wh, securely mounted,
+  electrically isolated from the robot's power system, and connected with unmodified COTS
+  cables.
+- If you use the 5V aux port instead, the wiring rules (R615 and R616) apply to your lead.
+
 ## Why we believe it fits the spirit of the rules
 
 - **Nothing is installed or changed permanently.** The code doesn't touch the operating system,
@@ -71,7 +85,9 @@ We suggest that you:
    Q&A in QA65 says this does not appear to violate R706."*
 3. **Have a fallback.** If an inspector rules against it, unplug the extra camera(s), and make
    sure your code still works with one camera (see
-   [integration.md](integration.md#make-your-code-work-with-one-camera-too)).
+   [integration.md](integration.md#make-your-code-work-with-one-camera-too)). Another fallback
+   that needs no workaround at all: one Limelight plus an ordinary UVC webcam (such as a
+   Logitech C270) processed with the FTC SDK's VisionPortal.
 
 ## Disclaimer
 

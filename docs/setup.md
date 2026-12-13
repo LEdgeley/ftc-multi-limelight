@@ -40,17 +40,16 @@ For each camera, one at a time:
 
 ## 2. Plug the cameras in
 
-- Connect each Limelight 3A to the Control Hub with a USB-C to USB-A cable.
-- The Control Hub has two USB-A ports: a **blue USB 3.0** port and a **black USB 2.0** port.
-  Limelight recommends the USB 3.0 port for a single camera; with two cameras, use both ports.
-- For more cameras than ports, you can use a USB hub (rule R707 allows a USB hub; see
-  [legality.md](legality.md)).
-- Each Limelight 3A can use up to **4 W**, all of it from the USB port. If cameras disconnect
-  when the robot's battery is low or when motors start hard, look at
-  [troubleshooting.md](troubleshooting.md#a-camera-keeps-disconnecting).
-- Secure the cables so they can't be pulled out when the robot is hit: a camera that loses
-  power takes about 15 seconds to come back. (This code reconnects it automatically when it
-  does.)
+**Read [wiring.md](wiring.md) first.** It explains the choices below and the power rules.
+
+1. Mount a **powered, USB 2.0-only hub** on the robot (we use a Waveshare USB-HUB-4U).
+2. Connect the hub's upstream (USB-B) port to the Control Hub's **blue USB 3.0 port**.
+3. Power the hub from a **USB battery bank** on the robot (or the Control Hub's 5V aux port).
+4. Plug each Limelight 3A into the hub with a short USB-C to USB-A cable.
+5. Secure every cable, especially the hub's power lead.
+
+Don't plug the second camera into the Control Hub's black USB 2.0 port, and don't use a USB 3
+hub. [wiring.md](wiring.md#why-a-hub-and-not-the-control-hubs-second-port) explains why.
 
 ## 3. Add the code and deploy it
 
