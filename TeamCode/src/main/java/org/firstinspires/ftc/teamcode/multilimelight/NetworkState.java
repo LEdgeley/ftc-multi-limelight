@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 
 /**
  * A snapshot of the Control Hub's Limelight network interfaces (eth0, eth1, ...) and of the
- * routing rules that {@link MultiLimelight} has added.
+ * routing rules that MultiLimelight has added.
  *
  * Reading it runs one quick shell command that needs no administrator rights and changes
  * nothing, so it is safe to do every few seconds.

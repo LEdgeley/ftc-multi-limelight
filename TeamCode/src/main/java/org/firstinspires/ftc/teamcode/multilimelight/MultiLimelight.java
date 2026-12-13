@@ -16,38 +16,37 @@ import java.util.Set;
 /**
  * Lets a REV Control Hub talk to more than one Limelight 3A camera at the same time.
  *
- * <h2>The problem</h2>
+ * THE PROBLEM
  * Each Limelight 3A plugs into a USB port, but it appears to the Control Hub as a network card
  * (a "USB-Ethernet" interface, named eth0, eth1, ...). The Control Hub's Android only ever
  * switches on ONE of these interfaces, so with two cameras plugged in, only one of them works.
  *
- * <h2>What this class does</h2>
+ * WHAT THIS CLASS DOES
  * A background thread checks the network interfaces every few seconds. For every Limelight
  * interface that Android has left switched off, it:
- * <ol>
- *   <li>switches the interface on and asks the camera for an address (DHCP), and</li>
- *   <li>adds a routing rule so that the Robot Controller app can send data through it.</li>
- * </ol>
+ *   1. switches the interface on and asks the camera for an address (DHCP), and
+ *   2. adds a routing rule so that the Robot Controller app can send data through it.
  * If a camera is unplugged and plugged back in (or reboots after a brown-out), the next check
  * sets it up again. You do not need to restart anything.
  *
- * <h2>How to use it</h2>
+ * HOW TO USE IT
  * You don't have to call anything: the thread starts by itself when the Robot Controller app
  * starts. In your OpMode, before you use the cameras, you can wait for them to be ready:
- * <pre>
+ *
  *     MultiLimelight.waitForCameras(2, 30000);    // wait up to 30 s for 2 cameras
  *     telemetry.addData("Limelights", MultiLimelight.getStatus());
- * </pre>
- * Then use each camera exactly as normal:
- * {@code hardwareMap.get(Limelight3A.class, "limelightFront")}.
  *
- * <h2>Safety</h2>
+ * Then use each camera exactly as normal:
+ *
+ *     Limelight3A front = hardwareMap.get(Limelight3A.class, "limelightFront");
+ *
+ * SAFETY
  * Nothing is written to the Control Hub's storage. Every change is undone by a reboot, and
  * calling this again is always safe. See docs/how-it-works.md for the full explanation.
  *
- * <h2>Logs</h2>
+ * LOGS
  * Everything this class does is written to the robot log under the tag "MultiLimelight".
- * To read it from a laptop: {@code adb logcat -d -s MultiLimelight}
+ * To read it from a laptop:  adb logcat -d -s MultiLimelight
  */
 public final class MultiLimelight {
 
@@ -102,7 +101,7 @@ public final class MultiLimelight {
     }
 
     /**
-     * Waits until at least {@code cameraCount} Limelights are ready, or until {@code timeoutMs}
+     * Waits until at least cameraCount Limelights are ready, or until timeoutMs
      * milliseconds have passed. Call it in your OpMode's init, before you start the cameras.
      *
      * @return true if enough cameras are ready, false if we ran out of time.
@@ -125,7 +124,7 @@ public final class MultiLimelight {
     /**
      * Starts the background thread, if it isn't already running.
      *
-     * <p>You don't normally need to call this: the {@link OnCreateEventLoop} annotation below
+     * You don't normally need to call this: the @OnCreateEventLoop annotation below
      * makes the FTC SDK call it automatically when the Robot Controller app starts (and again
      * on "Restart Robot", when it notices the thread is already running and does nothing).
      */
@@ -270,13 +269,11 @@ public final class MultiLimelight {
     /**
      * Switches an interface on and asks the Limelight on it for an address.
      *
-     * <ul>
-     *   <li>{@code ip link set eth1 up} switches the interface on.</li>
-     *   <li>{@code dhcptool eth1} asks the camera (which runs a small DHCP server) for an address,
-     *       for example 172.29.1.20.</li>
-     *   <li>dhcptool also makes the camera the hub's "default route" (where ALL internet traffic
-     *       goes). We don't want that, so {@code ip route del default dev eth1} removes it.</li>
-     * </ul>
+     *   - "ip link set eth1 up" switches the interface on.
+     *   - "dhcptool eth1" asks the camera (which runs a small DHCP server) for an address,
+     *     for example 172.29.1.20.
+     *   - dhcptool also makes the camera the hub's "default route" (where ALL internet traffic
+     *     goes). We don't want that, so "ip route del default dev eth1" removes it.
      */
     private static void switchOn(String name) throws IOException {
         log("switching on " + name);

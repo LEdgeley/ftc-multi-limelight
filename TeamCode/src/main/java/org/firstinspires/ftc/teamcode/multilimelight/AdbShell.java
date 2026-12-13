@@ -12,21 +12,21 @@ import java.nio.charset.StandardCharsets;
 /**
  * Runs a shell command on the Control Hub, from inside the Robot Controller app.
  *
- * <h2>Why this is needed</h2>
+ * WHY THIS IS NEEDED
  * The Robot Controller app is an ordinary Android app, so it isn't allowed to change network
  * settings. But the Control Hub runs an "adb" service (Android Debug Bridge) on port 5555: it is
  * what Android Studio connects to when you deploy code over Wi-Fi. That service gives a shell
- * on the hub, and on the Control Hub that shell may use the {@code su} command to run
+ * on the hub, and on the Control Hub that shell may use the "su" command to run
  * commands as the administrator ("root").
  *
  * So this class connects to the hub's OWN adb service (address 127.0.0.1, which always means
  * "this device"), asks it to run a command, and returns what the command printed.
  *
- * <h2>Do I need to understand this file?</h2>
+ * DO I NEED TO UNDERSTAND THIS FILE?
  * No. It speaks the adb protocol, which is a few simple messages sent over a network socket.
- * You can treat it as a black box: {@code AdbShell.run("echo hello", 5000)} returns "hello".
- * The protocol is described in Android's source code, in the file
- * <a href="https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/protocol.txt">protocol.txt</a>.
+ * You can treat it as a black box: AdbShell.run("echo hello", 5000) returns "hello".
+ * The protocol is described in Android's source code, in the file protocol.txt:
+ * https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/protocol.txt
  */
 final class AdbShell {
 

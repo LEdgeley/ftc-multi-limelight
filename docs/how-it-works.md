@@ -117,8 +117,7 @@ app starts. Every 3 seconds it:
 4. **Adds any missing routing rule** (step 4).
 5. **Updates the status line** that you see in telemetry.
 
-Most of the time, steps 3 and 4 have nothing to do, and the check takes a few milliseconds. The
-thread runs at the lowest priority, so it never slows down your OpMode.
+Most of the time, steps 3 and 4 have nothing to do. The thread runs at the lowest priority.
 
 ### Why it starts on its own
 
@@ -163,20 +162,6 @@ when something changes, so the log stays short. With your laptop connected to th
 
 ```
 adb logcat -d -s MultiLimelight
-```
-
-A normal start-up looks like this:
-
-```
-I MultiLimelight: starting, version 1.0
-I MultiLimelight: network: eth0 off; eth1 off | rules for []
-I MultiLimelight: network: eth0 172.29.0.20/24 (Android); eth1 off | rules for []
-I MultiLimelight: eth1 is off; giving Android 3000 ms to take it first
-I MultiLimelight: switching on eth1
-I MultiLimelight: eth1 switched on. dhcptool said: ...
-I MultiLimelight: adding routing rule for 172.29.0.0/24 (eth0)
-I MultiLimelight: adding routing rule for 172.29.1.0/24 (eth1)
-I MultiLimelight: status: eth0 172.29.0.20/24 (Android); eth1 172.29.1.20/24 (set up by us)
 ```
 
 The same lines are saved in the Control Hub's robot log files, which you can download from the

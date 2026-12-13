@@ -1,6 +1,6 @@
 # Multi Limelight for FTC
 
-Use **two or more Limelight 3A cameras at the same time** on a REV Control Hub.
+Use **two Limelight 3A cameras at the same time** on a REV Control Hub.
 
 Out of the box, if you plug two Limelight 3As into a Control Hub, only one of them works. Copy
 four Java files into your TeamCode, and both work, using the FTC SDK's normal `Limelight3A`
@@ -36,10 +36,10 @@ involved and what to show your inspector.
 
 | | |
 |---|---|
-| Robot controller | A **REV Control Hub**. (It will **not** work with an Android phone as the robot controller.) |
-| Cameras | Two or more **Limelight 3A**, each with a different USB index |
+| Robot controller | A **REV Control Hub** |
+| Cameras | Two **Limelight 3A**, each with a different USB index |
 | Wiring | A **powered USB 2.0 hub** and a power source for it (see [wiring.md](docs/wiring.md)) |
-| Software | FTC SDK 10.1 or newer, using Android Studio |
+| Software | The FTC SDK, using Android Studio |
 | Tested with | FTC SDK 12.0 and Control Hub OS 1.1.6 |
 | Other libraries | None |
 

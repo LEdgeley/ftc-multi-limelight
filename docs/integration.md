@@ -2,12 +2,11 @@
 
 This page assumes you have an FTC project in Android Studio: either the official
 [FtcRobotController](https://github.com/FIRST-Tech-Challenge/FtcRobotController) or a
-quickstart based on it, using FTC SDK 10.1 or newer.
+quickstart based on it. We have tested it with FTC SDK 12.0.
 
 1. [Copy the files](#1-copy-the-files)
 2. [Run the example](#2-run-the-example)
 3. [Use the cameras in your own OpModes](#3-use-the-cameras-in-your-own-opmodes)
-4. [Make your code work with one camera too](#make-your-code-work-with-one-camera-too)
 
 ## 1. Copy the files
 
@@ -38,9 +37,6 @@ Project view and choose **Refactor**.
 Controller app starts, using the FTC SDK's `@OnCreateEventLoop` annotation. It then checks the
 cameras every 3 seconds for as long as the app runs, whether or not an OpMode is running.
 
-> **Using OnBot Java instead of Android Studio?** We have only tested this with Android Studio.
-> The files don't use anything Android Studio-specific, so they may work in OnBot Java, but
-> we haven't tried it.
 
 ## 2. Run the example
 
@@ -113,41 +109,15 @@ public class MyAuto extends LinearOpMode {
 
 ### Tips
 
-- **Always wait in init, never after START.** At power-up the second camera usually needs about
-  20 to 30 seconds (the camera boots, Android switches on the first one, then this code switches
-  on the second). If the robot was already on, `waitForCameras` returns straight away.
+- **Always wait in init, never after START.** After the robot powers up, the cameras take about
+  20 seconds to boot. Once the robot app is running, the second camera was ready about 3 seconds
+  later in our testing. If the robot was already on, `waitForCameras` returns straight away.
 - **Check `isConnected()` before trusting a result.** If a camera loses power during a match,
   `isConnected()` turns false, but `getLatestResult()` keeps returning the **last** result it
   received, which is now old. When the camera comes back, this code reconnects it within a few
   seconds and fresh results start arriving again. You don't need to restart your OpMode.
-- **A camera that restarts goes back to its default pipeline.** If you use `pipelineSwitch()` to
-  choose a different one, call it again when `isConnected()` changes from false to true (or set
-  that pipeline as the default in the camera's web interface).
-- **Give each camera its own job.** For example, one camera for AprilTags and one for game
-  pieces. Each camera runs its own pipeline, so they don't slow each other down.
 - **Show `getStatus()` in your init telemetry.** If something is wrong, the drive team sees it
   before the match starts, not during it.
-
-## Make your code work with one camera too
-
-If an inspector asks you not to use the extra camera, or one breaks during an event, your robot
-should still be able to play with one. A simple way:
-
-```java
-boolean bothReady = MultiLimelight.waitForCameras(2, 30000);
-Limelight3A front = hardwareMap.get(Limelight3A.class, "limelightFront");
-Limelight3A back  = bothReady ? hardwareMap.get(Limelight3A.class, "limelightBack") : null;
-
-// Later: only use the back camera if we have it.
-if (back != null) {
-    LLResult pieces = back.getLatestResult();
-    // ...
-}
-```
-
-You can also keep a second robot configuration with only one camera in it, ready to switch to on
-the Driver Station. `hardwareMap.tryGet(Limelight3A.class, "limelightBack")` returns `null`
-(instead of throwing an error) when a name isn't in the active configuration.
 
 ## Removing it
 

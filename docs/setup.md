@@ -17,7 +17,6 @@ clash. The **USB index** setting fixes this: it chooses which addresses the came
 |---|---|---|
 | 0 (the default) | 172.29.0.1 | 172.29.0.something |
 | 1 | 172.29.1.1 | 172.29.1.something |
-| 2 | 172.29.2.1 | 172.29.2.something |
 
 (The Limelight documentation shows this numbering in its
 [Limelight 3A quick-start](https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3a),
@@ -30,10 +29,10 @@ For each camera, one at a time:
 2. Open its web interface: go to <http://limelight.local:5801> in a browser, or use the
    Limelight Hardware Manager.
 3. On the **Settings** tab, find **USB Index (FIRST Tech Challenge, ROS)** at the top. Type 0
-   for the first camera, 1 for the second, and so on, then press **Set USB Index**. Every camera
+   for the first camera and 1 for the second, then press **Set USB Index**. Every camera
    on the robot must have a **different** USB index.
 4. Check the line underneath, **Control Hub/Linux/Mac/Chromebook USB Ethernet IP Address**. It
-   should now show 172.29.1.1 for USB index 1, 172.29.2.1 for USB index 2, and so on.
+   should now show 172.29.1.1 for USB index 1.
 5. While you are there, set up the camera's pipelines as you normally would.
 6. **Label the camera** with its USB index (a bit of tape is fine). You'll need to know which is
    which later.
@@ -44,7 +43,7 @@ For each camera, one at a time:
 
 1. Mount a **powered, USB 2.0-only hub** on the robot (we use a Waveshare USB-HUB-4U).
 2. Connect the hub's upstream (USB-B) port to the Control Hub's **blue USB 3.0 port**.
-3. Power the hub from a **USB battery bank** on the robot (or the Control Hub's 5V aux port).
+3. Power the hub from a **COTS USB battery bank**.
 4. Plug each Limelight 3A into the hub with a short USB-C to USB-A cable.
 5. Secure every cable, especially the hub's power lead.
 
@@ -71,7 +70,7 @@ Control Hub can only find one camera when it scans.
      [troubleshooting.md](troubleshooting.md#scan-only-finds-one-camera).
 4. Each Ethernet Device is listed with its interface and address, for example
    `eth1:172.29.1.20`. Use the address to tell the cameras apart: an address starting
-   **172.29.0** is the camera with USB index 0, **172.29.1** is USB index 1, and so on.
+   **172.29.0** is the camera with USB index 0, **172.29.1** is USB index 1.
 5. **Name each camera** to say where it is on the robot, for example `limelightFront` and
    `limelightBack`. These are the names you'll use in your code. (The example OpMode expects
    exactly these two names.)

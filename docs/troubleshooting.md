@@ -22,7 +22,7 @@ adb logcat -d -s MultiLimelight
 | `eth0 172.29.0.20/24 (Android)` and nothing else | Only one camera is visible to the hub. | See [Only one camera appears](#only-one-camera-appears). |
 | `eth1 off` | A camera is there, but not switched on yet. | Normal for a few seconds. If it stays like this, see [A camera stays off](#a-camera-stays-off). |
 | `eth1 on, no address yet` | Switched on, but the camera hasn't given it an address. | Normal while the camera boots. If it stays, check that the cameras have **different USB indexes**. |
-| `error: ...` | A command failed. The code tries again every 3 seconds. | If it doesn't clear, see [Errors](#errors). |
+| `error: ...` | A command failed. The code tries again every 3 seconds. | If it doesn't clear, read the log (see the top of this page). |
 | `eth0 ... (Android); eth1 ... (set up by us)` | Both cameras are ready. | Nothing! |
 
 ## Only one camera appears
@@ -84,13 +84,6 @@ back, you are probably using a **USB 3** hub on the USB 3.0 port. When its fast 
 Control Hub resets its whole USB controller. Use a USB 2.0-only hub (or a USB 2.0-only cable).
 See [wiring.md](wiring.md#choosing-a-hub).
 
-## Errors
-
-| Error contains | Meaning |
-|---|---|
-| `ConnectException ... connecting to adb` | The Control Hub's adb service isn't answering. This code only works on a **REV Control Hub**, not on an Android phone used as a robot controller. |
-| `adb asked for a key` | The adb service wants a security key. This happens on phones and other Android devices, not on a stock Control Hub. |
-| `SocketTimeoutException` | A command was slow to reply. It's usually fixed on the next check. |
 
 If you're stuck, open an issue on this repository and include the output of
 `adb logcat -d -s MultiLimelight`, your Control Hub OS version, and your FTC SDK version.

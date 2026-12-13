@@ -45,7 +45,7 @@ Links go to the
 | Rule | What it is about | Why it matters here |
 |---|---|---|
 | **R706** | Only the listed modifications may be made to core control system devices, including the Robot Controller. | This is the rule the question was about. The code changes the hub's network settings while the robot app is running. The Q&A answer says that does not appear to violate R706. |
-| **R707** | Only certain devices may be connected to the robot's control system using USB: vision devices allowed by R708, a USB hub or switch, and a REV Expansion Hub. | The Limelights connect by USB. If you need a USB hub to plug in more cameras, R707 allows one. |
+| **R707** | Only certain devices may be connected to the robot's control system using USB: vision devices allowed by R708, a USB hub or switch, and a REV Expansion Hub. | The Limelights connect by USB. Two cameras need a powered USB hub (see [wiring.md](wiring.md)), which R707 allows. |
 | **R708** | Only vision devices natively supported by the Robot Controller app may be used, including vision coprocessors allowed by R702. | The Limelight 3A is supported natively by the FTC SDK (the `Limelight3A` class). The Q&A answer confirms there is no limit on how many. |
 
 ## Power and the USB hub
@@ -60,7 +60,6 @@ hub (see [wiring.md](wiring.md)). Our reading of the 2026-2027 manual:
 - **R602** sets the conditions for that battery pack: under 100 Wh, securely mounted,
   electrically isolated from the robot's power system, and connected with unmodified COTS
   cables.
-- If you use the 5V aux port instead, the wiring rules (R615 and R616) apply to your lead.
 
 ## Why we believe it fits the spirit of the rules
 
@@ -84,10 +83,7 @@ We suggest that you:
    connection while the robot app is running. Nothing is installed, and a reboot undoes it. The
    Q&A in QA65 says this does not appear to violate R706."*
 3. **Have a fallback.** If an inspector rules against it, unplug the extra camera(s), and make
-   sure your code still works with one camera (see
-   [integration.md](integration.md#make-your-code-work-with-one-camera-too)). Another fallback
-   that needs no workaround at all: one Limelight plus an ordinary UVC webcam (such as a
-   Logitech C270) processed with the FTC SDK's VisionPortal.
+   sure your code can still play with one camera.
 
 ## Disclaimer
 
