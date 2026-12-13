@@ -1,0 +1,70 @@
+# Multi Limelight for FTC
+
+Use **two or more Limelight 3A cameras at the same time** on a REV Control Hub.
+
+Out of the box, if you plug two Limelight 3As into a Control Hub, only one of them works. Copy
+four Java files into your TeamCode, and both work, using the FTC SDK's normal `Limelight3A`
+class. No extra libraries, no changes to `build.gradle`, and nothing is permanently changed on
+your Control Hub.
+
+```java
+// In your OpMode's init:
+MultiLimelight.waitForCameras(2, 30000);   // wait up to 30 seconds for both cameras
+
+Limelight3A front = hardwareMap.get(Limelight3A.class, "limelightFront");
+Limelight3A back  = hardwareMap.get(Limelight3A.class, "limelightBack");
+front.start();
+back.start();
+```
+
+Written by FTC team 21024, CalderDrones.
+
+---
+
+## Is it legal in competition?
+
+This method was put to the official FTC Q&A. In
+[QA65](https://game-qa.firstinspires.org/boards/2027/FTC/QA/qa/65) (2026-2027 season), FIRST
+said that there is no limit on the number of vision sensors, and that what this code does "does
+not appear to violate R706". As always, **the final decision belongs to the Lead Robot
+Inspector at each event.**
+
+Read [docs/legality.md](docs/legality.md) before you compete with it. It explains the rules
+involved and what to show your inspector.
+
+## What you need
+
+| | |
+|---|---|
+| Robot controller | A **REV Control Hub**. (It will **not** work with an Android phone as the robot controller.) |
+| Cameras | Two or more **Limelight 3A**, each with a different USB ID |
+| Software | FTC SDK 10.1 or newer (tested on 12.0), using Android Studio |
+| Other libraries | None |
+
+## Getting started
+
+1. **[Set up the hardware and cameras](docs/setup.md)**: wiring, giving each Limelight its own
+   USB ID, and adding the cameras to your robot configuration.
+2. **[Add the code to your project](docs/integration.md)**: copy the files, run the example
+   OpMode, then use the cameras in your own code.
+3. If something doesn't work, see **[troubleshooting](docs/troubleshooting.md)**.
+
+Want to know what is going on inside? **[How it works](docs/how-it-works.md)** explains it
+step by step.
+
+## The files
+
+All the code is in one folder,
+[`TeamCode/src/main/java/org/firstinspires/ftc/teamcode/multilimelight`](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/multilimelight):
+
+| File | What it does | Do you need to read it? |
+|---|---|---|
+| `MultiLimelight.java` | Starts by itself when the robot app starts, finds Limelights that Android has left switched off, and switches them on. Your OpMode calls `waitForCameras()` and `getStatus()`. | Worth a read: it is short and commented. |
+| `NetworkState.java` | Reads which camera interfaces exist and whether they are switched on. | Only if you are curious. |
+| `AdbShell.java` | Sends commands to the Control Hub's built-in Android Debug Bridge. | No. Treat it as a black box. |
+| `MultiLimelightExample.java` | An example TeleOp that shows both cameras on the Driver Station. | Yes: start here. |
+
+## Licence
+
+MIT: see [LICENSE](LICENSE). Use it, change it and share it. If it helps your team, we'd love
+to hear about it.
