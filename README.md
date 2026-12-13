@@ -18,8 +18,8 @@ back.start();
 ```
 
 Written by CalderDrones (FTC Team 21024) with AI assistance from Claude (Anthropic). Claude
-wrote the code and documentation; the team tested it on a real robot and provided the wiring
-and power findings.
+wrote the code and documentation in response to the team's brief; the team tested it on a real
+robot and provided the wiring and power findings.
 
 ---
 
