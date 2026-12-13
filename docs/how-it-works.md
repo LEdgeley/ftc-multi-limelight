@@ -21,11 +21,11 @@ requests, like a browser asking a website for a page. For example, the SDK asks
 
 ### Each camera has its own little network
 
-Each camera runs its own tiny network with its own addresses, chosen by its **USB ID**:
+Each camera runs its own tiny network with its own addresses, chosen by its **USB index**:
 
 ```
-Control Hub ── eth0 ── 172.29.0.x network ── Limelight (USB ID 0) at 172.29.0.1
-            └─ eth1 ── 172.29.1.x network ── Limelight (USB ID 1) at 172.29.1.1
+Control Hub ── eth0 ── 172.29.0.x network ── Limelight (USB index 0) at 172.29.0.1
+            └─ eth1 ── 172.29.1.x network ── Limelight (USB index 1) at 172.29.1.1
 ```
 
 When an interface is switched on, the Control Hub asks the camera for an address using

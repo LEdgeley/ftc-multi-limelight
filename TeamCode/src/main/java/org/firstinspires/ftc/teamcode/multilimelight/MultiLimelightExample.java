@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
  * Example: read two Limelight 3A cameras at the same time.
  *
  * Before running this:
- *   1. Give each Limelight a different USB ID (0 and 1) in its web interface. See docs/setup.md.
+ *   1. Give each Limelight a different USB index (0 and 1) in its web interface. See docs/setup.md.
  *   2. Add both cameras to your robot configuration, named as below. See docs/setup.md.
  *
  * Each camera shows whether it is connected, its frame rate, and where its target is.

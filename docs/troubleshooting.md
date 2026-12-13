@@ -21,7 +21,7 @@ adb logcat -d -s MultiLimelight
 | `no Limelights found` | No camera interfaces at all. | Check the cables and that each camera's light is on. Wait 20 seconds after power-up. |
 | `eth0 172.29.0.20/24 (Android)` and nothing else | Only one camera is visible to the hub. | See [Only one camera appears](#only-one-camera-appears). |
 | `eth1 off` | A camera is there, but not switched on yet. | Normal for a few seconds. If it stays like this, see [A camera stays off](#a-camera-stays-off). |
-| `eth1 on, no address yet` | Switched on, but the camera hasn't given it an address. | Normal while the camera boots. If it stays, check that the cameras have **different USB IDs**. |
+| `eth1 on, no address yet` | Switched on, but the camera hasn't given it an address. | Normal while the camera boots. If it stays, check that the cameras have **different USB indexes**. |
 | `error: ...` | A command failed. The code tries again every 3 seconds. | If it doesn't clear, see [Errors](#errors). |
 | `eth0 ... (Android); eth1 ... (set up by us)` | Both cameras are ready. | Nothing! |
 
@@ -30,7 +30,7 @@ adb logcat -d -s MultiLimelight
 - **Check that both cameras' lights are on.** If not, check the cable and the port.
 - **Unplug one camera and check the other works on its own.** Then swap them over. This shows
   whether it's a camera, a cable or a port problem.
-- **Check that each camera has a different USB ID** ([setup.md](setup.md#1-give-each-limelight-its-own-usb-id)).
+- **Check that each camera has a different USB index** ([setup.md](setup.md#1-give-each-limelight-its-own-usb-index)).
 
 ## A camera stays off
 
@@ -55,9 +55,9 @@ The robot configuration Scan only finds cameras that are switched on and have an
 - **Check the names** in your code match your robot configuration exactly (capital letters
   matter).
 - **Check the configuration has the right address for each camera.** If you changed a camera's
-  USB ID after making the configuration, delete that camera from the configuration and scan
+  USB index after making the configuration, delete that camera from the configuration and scan
   again.
-- **Make sure no camera has the same USB ID as another**: two cameras with the same address will
+- **Make sure no camera has the same USB index as another**: two cameras with the same address will
   confuse each other.
 
 ## A camera keeps disconnecting

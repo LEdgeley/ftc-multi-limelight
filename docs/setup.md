@@ -2,18 +2,18 @@
 
 Do these steps once. They take about 15 minutes.
 
-1. [Give each Limelight its own USB ID](#1-give-each-limelight-its-own-usb-id)
+1. [Give each Limelight its own USB index](#1-give-each-limelight-its-own-usb-index)
 2. [Plug the cameras in](#2-plug-the-cameras-in)
 3. [Add the code to your project and deploy it](#3-add-the-code-and-deploy-it)
 4. [Add the cameras to your robot configuration](#4-add-the-cameras-to-your-robot-configuration)
 
-## 1. Give each Limelight its own USB ID
+## 1. Give each Limelight its own USB index
 
 A Limelight 3A talks to the Control Hub over a small private network that runs through the USB
 cable. Every Limelight 3A uses the **same addresses** unless you change them, so two cameras would
-clash. The **USB ID** setting fixes this: it chooses which addresses the camera uses.
+clash. The **USB index** setting fixes this: it chooses which addresses the camera uses.
 
-| USB ID | Camera's address | Address the Control Hub gets |
+| USB index | Camera's address | Address the Control Hub gets |
 |---|---|---|
 | 0 (the default) | 172.29.0.1 | 172.29.0.something |
 | 1 | 172.29.1.1 | 172.29.1.something |
@@ -29,10 +29,13 @@ For each camera, one at a time:
    light (15 to 20 seconds).
 2. Open its web interface: go to <http://limelight.local:5801> in a browser, or use the
    Limelight Hardware Manager.
-3. On the **Settings** tab, set the **USB ID**: 0 for the first camera, 1 for the second, and so
-   on. Every camera on the robot must have a **different** USB ID.
-4. While you are there, set up the camera's pipelines as you normally would.
-5. **Label the camera** with its USB ID (a bit of tape is fine). You'll need to know which is
+3. On the **Settings** tab, find **USB Index (FIRST Tech Challenge, ROS)** at the top. Type 0
+   for the first camera, 1 for the second, and so on, then press **Set USB Index**. Every camera
+   on the robot must have a **different** USB index.
+4. Check the line underneath, **Control Hub/Linux/Mac/Chromebook USB Ethernet IP Address**. It
+   should now show 172.29.1.1 for USB index 1, 172.29.2.1 for USB index 2, and so on.
+5. While you are there, set up the camera's pipelines as you normally would.
+6. **Label the camera** with its USB index (a bit of tape is fine). You'll need to know which is
    which later.
 
 ## 2. Plug the cameras in
@@ -69,7 +72,7 @@ Control Hub can only find one camera when it scans.
      [troubleshooting.md](troubleshooting.md#scan-only-finds-one-camera).
 4. Each Ethernet Device is listed with its interface and address, for example
    `eth1:172.29.1.20`. Use the address to tell the cameras apart: an address starting
-   **172.29.0** is the camera with USB ID 0, **172.29.1** is USB ID 1, and so on.
+   **172.29.0** is the camera with USB index 0, **172.29.1** is USB index 1, and so on.
 5. **Name each camera** to say where it is on the robot, for example `limelightFront` and
    `limelightBack`. These are the names you'll use in your code. (The example OpMode expects
    exactly these two names.)
