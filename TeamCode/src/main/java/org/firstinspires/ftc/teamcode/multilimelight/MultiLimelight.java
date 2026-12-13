@@ -1,3 +1,8 @@
+/*
+ * Multi Limelight for FTC: https://github.com/LEdgeley/ftc-multi-limelight
+ * Written by CalderDrones (FTC Team 21024) with AI assistance from Claude (Anthropic).
+ * MIT licence: see the LICENSE file in that repository.
+ */
 package org.firstinspires.ftc.teamcode.multilimelight;
 
 import android.content.Context;

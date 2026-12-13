@@ -17,7 +17,9 @@ front.start();
 back.start();
 ```
 
-Written by CalderDrones (FTC Team 21024).
+Written by CalderDrones (FTC Team 21024) with AI assistance from Claude (Anthropic). Claude
+wrote the code and documentation; the team tested it on a real robot and provided the wiring
+and power findings.
 
 ---
 
@@ -69,5 +71,6 @@ All the code is in one folder,
 
 ## Licence
 
-MIT: see [LICENSE](LICENSE). Use it, change it and share it. If it helps your team, we'd love
+MIT: see [LICENSE](LICENSE). Copyright CalderDrones (FTC Team 21024); written with AI assistance
+from Claude (Anthropic). Use it, change it and share it. If it helps your team, we'd love
 to hear about it.
